@@ -18,7 +18,11 @@
         @livewireStyles
     </head>
     <body>
-        <div class="font-sans text-gray-900 dark:text-gray-100 antialiased">
+        {{-- <div class="font-sans text-gray-900 dark:text-gray-100 antialiased"> --}}
+        <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-red-900 to-[#800020] font-sans text-white antialiased">
+
+
+
             {{ $slot }}
         </div>
 
