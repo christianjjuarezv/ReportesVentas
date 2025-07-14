@@ -1,5 +1,4 @@
 <x-app-layout>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <div x-data="{ open: true }" class="flex min-h-screen bg-gray-50 dark:bg-gray-900">
 
         <!-- Botón hamburguesa -->
@@ -107,7 +106,7 @@
         </aside>
 
         <!-- Contenido principal -->
-        <main class="flex-1 p-6 transition-all duration-300">
+        <main class="px-4 py-6 w-full max-w-full overflow-x-auto">
             {{ $slot }}
         </main>
     </div>

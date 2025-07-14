@@ -1,50 +1,49 @@
 <x-dashboard-layout>
-<div class="p-6">
+    <div class="w-full px-4">
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Balanza de Comprobación</h1>
 
-    <form method="GET" action="{{ route('balanza.index') }}" class="mb-6 flex gap-4 items-center">
-        <select name="empresa" class="border rounded px-3 py-2" required>
-            <option value="">Seleccione Empresa</option>
-            @foreach($empresas as $empresa)
-                <option value="{{ $empresa->siglas }}">{{ $empresa->nombre }}</option>
-            @endforeach
-        </select>
+        <div class="mb-6">
+            <form method="GET" action="{{ route('balanza.index') }}" 
+                  class="flex flex-wrap gap-4 items-center">
+                
+                <select name="empresa" 
+                        class="border rounded px-3 py-2 min-w-[180px] max-w-[250px] w-full sm:w-auto" 
+                        required>
+                    <option value="">Seleccione Empresa</option>
+                    @foreach($empresas as $empresa)
+                        <option value="{{ $empresa->siglas }}">{{ $empresa->nombre }}</option>
+                    @endforeach
+                </select>
 
-        <select name="mes" class="border rounded px-3 py-2" required>
-            <option value="">Mes</option>
-{{--             @foreach ($meses as $mes)
-                <option value="{{ $mes }}" {{ request('mes') == $mes ? 'selected' : '' }}>
-                    {{ $mes }}
-                </option>
-            @endforeach --}}
-            @foreach(['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'] as $mes)
-                <option value="{{ $mes }}">{{ ucfirst($mes) }}</option>
-            @endforeach            
-        </select>
+                <select name="mes" class="border rounded px-3 py-2 w-full sm:w-auto" required>
+                    <option value="">Mes</option>
+                    @foreach(['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'] as $mes)
+                        <option value="{{ $mes }}">{{ ucfirst($mes) }}</option>
+                    @endforeach            
+                </select>
 
-        <select name="anio" class="border rounded px-3 py-2" required>
-            <option value="">Año</option>
-{{--             @foreach ($años as $anio)
-                <option value="{{ $anio }}" {{ request('anio') == $anio ? 'selected' : '' }}>
-                    {{ $anio }}
-                </option>
-            @endforeach --}}
-            @for($i = now()->year; $i >= now()->subYears(5)->year; $i--)
-                <option value="{{ $i }}">{{ $i }}</option>
-            @endfor
-        </select>
+                <select name="anio" class="border rounded px-3 py-2 w-full sm:w-auto" required>
+                    <option value="">Año</option>
+                    @for($i = now()->year; $i >= now()->subYears(5)->year; $i--)
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
+                </select>
 
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-            Mostrar
-        </button>
-    </form>
+                <button type="submit"
+                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full sm:w-auto">
+                    Mostrar
+                </button>
+            </form>
+        </div>
 
-    @if (request()->filled(['empresa', 'mes', 'anio']))
-        @livewire('tabla-balanza', [
-            'empresa' => request('empresa'),
-            'mes' => request('mes'),
-            'anio' => request('anio')
-        ])
-    @endif
-
-</div>
+        @if (request()->filled(['empresa', 'mes', 'anio']))
+            <div class="w-full">
+                @livewire('tabla-balanza', [
+                    'empresa' => request('empresa'),
+                    'mes' => request('mes'),
+                    'anio' => request('anio')
+                ])
+            </div>
+        @endif
+    </div>
 </x-dashboard-layout>

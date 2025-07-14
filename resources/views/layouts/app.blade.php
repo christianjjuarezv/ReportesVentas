@@ -16,7 +16,7 @@
 
         <!-- Styles -->
         @livewireStyles
-        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>        
+{{--         <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>         --}}
     </head>
     <body class="font-sans antialiased">
         <x-banner />
@@ -34,14 +34,16 @@
             @endif
 
             <!-- Page Content -->
-            <main>
-                {{ $slot }}
+            <main class="flex-1 p-1 overflow-x-auto">
+                 <div class="max-w-full overflow-x-auto">
+                    {{ $slot }}
+                </div>
             </main>
         </div>
 
         @stack('modals')
 
-        @livewireScripts
+        @livewireScripts(['reactive' => true])
     </body>
 <script>
 </script>
