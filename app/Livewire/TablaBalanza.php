@@ -52,6 +52,8 @@ class TablaBalanza extends Component
                     ->orWhere('haber', '!=', 0)
                     ->orWhere('sdo__fin_', '!=', 0);
                 })
+                ->where('cuenta','like','%'.'000000'.'%')
+                ->where('nivel','=',100000)
                 ->get();
     }
     
@@ -74,6 +76,8 @@ class TablaBalanza extends Component
         return DB::table($this->tabla)
                 ->select(DB::raw('sum(sdo__ini_) as sini, sum(debe) as debe,sum(haber) as haber,sum(sdo__fin_) as sfin'))
                 ->where('cuenta', 'like', '%' . $this->search . '%')
+                ->where('cuenta','like','%'.'000000'.'%')
+                ->where('nivel','=',100000)
                 ->orWhere('nombre', 'like', '%' . $this->search . '%')
                 ->where(function($q){
                                         $q->orwhere('sdo__ini_', '!=', 0)

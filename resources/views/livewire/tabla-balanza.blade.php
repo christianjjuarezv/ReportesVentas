@@ -59,7 +59,7 @@
                     <tbody class="bg-white text-gray-800">
                         @foreach($registros as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
-                                <td class="px-4 py-2">{{ $fila->cuenta }}</td>
+                                <td class="px-4 py-2">{{substr($fila->cuenta,0,10) }}</td>
                                 <td class="px-4 py-2">{{ $fila->nombre }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->sdo__ini_, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->debe, 2, '.', ',') }}</td>
@@ -72,10 +72,10 @@
                             <tr class="border-b border-gray-200 bg-red-100">
                                 <td class="px-4 py-2"></td>
                                 <td class="px-4 py-2 text-right">TOTALES</td>
-                                <td class="px-4 py-2 text-right">{{ number_format($filasum->sini, 2, '.', ',') }}</td>
+                                <td class="px-4 py-2 text-right">{{ number_format($filasum->sini-$filasum->sini, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($filasum->debe, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($filasum->haber, 2, '.', ',') }}</td>
-                                <td class="px-4 py-2 text-right">{{ number_format($filasum->sfin, 2, '.', ',') }}</td>
+                                <td class="px-4 py-2 text-right">{{ number_format($filasum->sfin-$filasum->sfin, 2, '.', ',') }}</td>
                             </tr>
                         @endforeach                    
                     </tfoot>
