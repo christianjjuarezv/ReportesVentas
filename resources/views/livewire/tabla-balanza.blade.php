@@ -27,7 +27,7 @@
 
             <!-- Tabla -->
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left border border-gray-300">
+                <table class="w-full text-xs text-left border border-gray-300">
                     <thead class="bg-gray-200 text-gray-700">
                         <tr>
                             @foreach(array_keys((array)$registros->first()) as $col)
