@@ -39,7 +39,7 @@ class TablaBalanza extends Component
                     ->orWhere('debe', '!=', 0)
                     ->orWhere('haber', '!=', 0)
                     ->orWhere('sdo__fin_', '!=', 0);
-                })->paginate(10);
+                })->paginate(50);
     }
 
     public function sumatablacompleta()
@@ -68,7 +68,7 @@ class TablaBalanza extends Component
                                         ->orWhere('haber', '!=', 0)
                                         ->orWhere('sdo__fin_', '!=', 0);
                                         })                    
-                    ->paginate(10);
+                    ->paginate(50);
     }
 
     public function sumatablaconfiltro()

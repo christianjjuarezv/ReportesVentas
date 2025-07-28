@@ -5,6 +5,8 @@ use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\BalanzaController;
 use App\Http\Controllers\EdoresController;
+use App\Http\Controllers\BalancegController;
+
 /* Route::get('/', function () {
     return view('welcome');
 }); */
@@ -29,3 +31,6 @@ Route::get('/balanza', [BalanzaController::class, 'index'])
 Route::get('/edores', [EdoresController::class, 'index'])
     ->middleware(['auth'])
     ->name('edores.index');    
+Route::get('/balanceg', [BalancegController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('balanceg.index');        
