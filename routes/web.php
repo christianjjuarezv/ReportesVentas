@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\BalanzaController;
 use App\Http\Controllers\EdoresController;
 use App\Http\Controllers\BalancegController;
+use App\Http\Controllers\VentassemController;
 
 /* Route::get('/', function () {
     return view('welcome');
@@ -34,3 +35,6 @@ Route::get('/edores', [EdoresController::class, 'index'])
 Route::get('/balanceg', [BalancegController::class, 'index'])
     ->middleware(['auth'])
     ->name('balanceg.index');        
+Route::get('/ventassem', [VentassemController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('ventassem.index');            

@@ -192,10 +192,12 @@ class RepoEdores extends Component
             $regotros=$this->tablaotros();
             $sumasotros=$this->sumatablaotros();                        
             $regimpuestos=$this->tablaimpuestos();
-            $sumasimpuestos=$this->sumatablaimpuestos();                                    
+            $sumasimpuestos=$this->sumatablaimpuestos();      
+            $estemes=$this->mes;                              
         } catch (\Exception $e) {
             $registros = collect();
             $sumas            =0;
+            $estemes=$this->mes;
             logger()->error('Error al consultar tabla: ' . $e->getMessage());
         }
         //dd($sumas);
@@ -213,6 +215,7 @@ class RepoEdores extends Component
             'sumasotros'=>$sumasotros,
             'regimpuestos'=> $regimpuestos,
             'sumasimpuestos'=> $sumasimpuestos,
+            'estemes'=> $estemes,
         ]);
     }
 }

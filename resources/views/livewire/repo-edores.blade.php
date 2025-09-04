@@ -4,9 +4,9 @@
     @endif
 
     @if ($registros->count())
-        <div class="relative shadow-md sm:rounded-lg px-2 pb-4 min-w-[768px]">
+        <div class="relative shadow-md sm:rounded-lg px-2 pb-4 w-full max-w-[768px] mx-auto">
             <h1 class="text-red-800 mb-4 text-lg font-semibold">
-                Estado de Resultados: {{ $vempresa->nombre }} {{ $vanio }}
+                Estado de Resultados: {{ $vempresa->nombre." ".strtoupper($estemes)." ".$vanio }}
             </h1>
             <!-- Tabla -->
             <div class="overflow-x-auto">
@@ -46,7 +46,7 @@
                         </tr>
                         @foreach($registros as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
-                                <td class="px-4 py-2">&ensp;&ensp;{{$fila->descrip}}</td>
+                                <td class="px-4 py-2">&ensp;&ensp;{{str_replace('�', 'Ñ', $fila->descrip)}}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->estemes, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->pventas, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->acummes, 2, '.', ',') }}</td>
@@ -71,7 +71,7 @@
                         </tr>                                       
                         @foreach($regcostos as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
-                                <td class="px-4 py-2">&ensp;&ensp;{{$fila->descrip}}</td>
+                                <td class="px-4 py-2">&ensp;&ensp;{{str_replace('�', 'Ñ', $fila->descrip)}}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->estemes, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->pventas, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->acummes, 2, '.', ',') }}</td>
@@ -110,7 +110,7 @@
                         </tr>                                       
                         @foreach($reggastos as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
-                                <td class="px-4 py-2">&ensp;&ensp;{{$fila->descrip}}</td>
+                                <td class="px-4 py-2">&ensp;&ensp;{{str_replace('�', 'Ñ', $fila->descrip)}}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->estemes, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->pventas, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->acummes, 2, '.', ',') }}</td>
@@ -149,7 +149,7 @@
                         </tr>                                       
                         @foreach($regotros as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
-                                <td class="px-4 py-2">&ensp;&ensp;{{$fila->descrip}}</td>
+                                <td class="px-4 py-2">&ensp;&ensp;{{str_replace('�', 'Ñ', $fila->descrip)}}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->estemes, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->pventas, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->acummes, 2, '.', ',') }}</td>
@@ -174,7 +174,7 @@
                         </tr>                                       
                         @foreach($regimpuestos as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
-                                <td class="px-4 py-2">&ensp;&ensp;{{$fila->descrip}}</td>
+                                <td class="px-4 py-2">&ensp;&ensp;{{str_replace('�', 'Ñ', $fila->descrip)}}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->estemes, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->pventas, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->acummes, 2, '.', ',') }}</td>
@@ -191,7 +191,7 @@
                             </tr>
                         @endforeach      
                         <tr>
-                            <td class="px-4 py-2 text-left font-bold">Utilidad de neta</td>
+                            <td class="px-4 py-2 text-left font-bold">Utilidad neta</td>
                                 <td class="px-4 py-2 text-right font-bold">{{ number_format($filasumv->estemes-$filasumc->estemes-$filasumg->estemes+($filasumo->estemes)-$filasumi->estemes, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right font-bold">{{ number_format($filasumv->pventas-$filasumc->pventas-$filasumg->pventas+($filasumo->pventas)-$filasumi->pventas, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right font-bold">{{ number_format($filasumv->acummes-$filasumc->acummes-$filasumg->acummes+($filasumo->acummes)-$filasumi->acummes, 2, '.', ',') }}</td>
@@ -203,7 +203,7 @@
         </div>
     @else
         <p class="text-gray-500 mt-4">
-            No se encontraron registros para el reporte <strong>{{ $tabla }}</strong>.
+            No se encontró información de <strong>{{ $vempresa->nombre." ".strtoupper($estemes)." ".$vanio }}</strong>.
         </p>
     @endif
 </div>

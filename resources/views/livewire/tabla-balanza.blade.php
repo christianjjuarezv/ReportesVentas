@@ -4,9 +4,9 @@
     @endif
 
     @if ($registros->count())
-        <div class="relative shadow-md sm:rounded-lg px-2 pb-4 min-w-[768px]">
+       <div class="relative shadow-md sm:rounded-lg px-2 pb-4 w-full max-w-[768px] mx-auto">
             <h1 class="text-red-800 mb-4 text-lg font-semibold">
-                Balanza de Comprobación: {{ $vempresa->nombre }} {{ $vanio }}
+                Balanza de Comprobación: {{ $vempresa->nombre." ".strtoupper($estemes)." ".$vanio }}
             </h1>
 
             <!-- Buscador -->
@@ -22,6 +22,10 @@
                     <input wire:model.live="search" type="text" id="table-search"
                         class="block w-full sm:w-80 pt-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white uppercase"
                         placeholder="Buscar...">
+                </div>
+                <div class="flex items-center mb-4 mt-4">
+                    <input wire:model.live="consaldo" id="checkbox" type="checkbox"  class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                    <label for="default-checkbox" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Cuentas con saldo</label>
                 </div>
             </div>
 
@@ -60,7 +64,7 @@
                         @foreach($registros as $fila)
                             <tr class="border-b border-gray-200 hover:bg-gray-100">
                                 <td class="px-4 py-2">{{substr($fila->cuenta,0,10) }}</td>
-                                <td class="px-4 py-2">{{ $fila->nombre }}</td>
+                                <td class="px-4 py-2">{{ str_replace('�', 'Ñ', $fila->nombre) }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->sdo__ini_, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->debe, 2, '.', ',') }}</td>
                                 <td class="px-4 py-2 text-right">{{ number_format($fila->haber, 2, '.', ',') }}</td>
@@ -88,7 +92,7 @@
         </div>
     @else
         <p class="text-gray-500 mt-4">
-            No se encontraron registros para la tabla <strong>{{ $tabla }}</strong>.
+            No se encontró información de <strong>{{ $vempresa->nombre." ".strtoupper($estemes)." ".$vanio }}</strong>.
         </p>
     @endif
 </div>
