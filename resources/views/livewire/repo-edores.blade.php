@@ -4,7 +4,8 @@
     @endif
 
     @if ($registros->count())
-        <div class="relative shadow-md sm:rounded-lg px-2 pb-4 w-full max-w-[768px] mx-auto">
+{{--         <div class="relative shadow-md sm:rounded-lg px-2 pb-4 w-full max-w-[768px] mx-auto"> --}}
+        <div class="relative shadow-md sm:rounded-lg px-2 pb-4 w-full max-w-[868px] ml-0">
             <h1 class="text-red-800 mb-4 text-lg font-semibold">
                 Estado de Resultados: {{ $vempresa->nombre." ".strtoupper($estemes)." ".$vanio }}
             </h1>

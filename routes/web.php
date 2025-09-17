@@ -7,6 +7,7 @@ use App\Http\Controllers\BalanzaController;
 use App\Http\Controllers\EdoresController;
 use App\Http\Controllers\BalancegController;
 use App\Http\Controllers\VentassemController;
+use App\Http\Controllers\VentaskilosController;
 
 /* Route::get('/', function () {
     return view('welcome');
@@ -38,3 +39,6 @@ Route::get('/balanceg', [BalancegController::class, 'index'])
 Route::get('/ventassem', [VentassemController::class, 'index'])
     ->middleware(['auth'])
     ->name('ventassem.index');            
+Route::get('/ventaskilos', [VentaskilosController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('ventaskilos.index');                

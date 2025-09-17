@@ -96,7 +96,7 @@
                         <a href="{{ route('ventassem.index') }}" class="flex items-center px-10 py-2 w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-300 dark:text-white dark:hover:bg-gray-700">Ventas Semanales Internas y Externas</a>
                     </li>
                     <li>
-                        <a href="#" class="flex items-center px-10 py-2 w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-300 dark:text-white dark:hover:bg-gray-700">Informe 2</a>
+                        <a href="{{ route('ventaskilos.index') }}" class="flex items-center px-10 py-2 w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-300 dark:text-white dark:hover:bg-gray-700">Comparativo de Ventas en Kilos</a>
                     </li>
                     <li>
                         <a href="#" class="flex items-center px-10 py-2 w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-300 dark:text-white dark:hover:bg-gray-700">Informe 3</a>
