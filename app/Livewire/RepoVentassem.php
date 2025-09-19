@@ -6,6 +6,7 @@ use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Numeric;
 use PhpParser\Node\Expr\FuncCall;
+use Illuminate\Support\Facades\Auth;
 
 class RepoVentassem extends Component
 {
@@ -13,10 +14,10 @@ class RepoVentassem extends Component
     public string $anio;
     public string $tabla;
     public string $vfinicial;
-
     public int $vmesv;
     public string $semanasel;
-
+    public string $obs="";
+    public $showModal = false;
     public function mount($mes, $anio)
     {
         $this->mes = $mes;
@@ -27,46 +28,71 @@ class RepoVentassem extends Component
         $this->semanasel='';
     }
 
-public function mesventas(){
-        switch (strtoupper($this->mes)) {
-            case 'ENE':
-                $vmes=1;
-                break;
-            case 'FEB':
-                $vmes= 2;
-                break;
-            case 'MAR':
-                $vmes= 3;
-                break;
-            case 'ABR':
-                $vmes= 4;
-                break;
-            case 'MAY':
-                $vmes= 5;
-                break;
-            case 'JUN':
-                $vmes= 6;
-                break;
-            case'JUL':
-                $vmes= 7;
-                break;
-            case'AGO':
-                $vmes= 8;
-                break;
-            case'SEP':
-                $vmes= 9;
-                break;
-            case'OCT':
-                $vmes= 10;
-                break;
-            case'NOV':
-                $vmes= 11;
-                break;
-            case'DIC':
-                $vmes= 12;
-                break;
+    public function obtenerObs()
+    {
+        return DB::table($this->tabla)
+                                ->where('fecisem2', $this->semanasel)
+                                ->value('obs'); // Usa 'value' para obtener solo el valor del campo 'obs'
+    }
+
+    public function openModal()
+    {
+        $observacion = $this->obtenerObs();
+        // 2. Asigna la observación encontrada a la propiedad $this->obs
+        // Si no se encuentra ninguna, $observacion será 'null', lo cual está bien.
+        if (is_null($observacion)){
+            $this->obs='';
+        }else{
+            $this->obs = $observacion;
         }
-    return $vmes;
+        $this->showModal = true;
+    }
+
+    public function closeModal()
+    {
+        $this->showModal = false;
+        $this->reset('obs');
+    }
+    public function mesventas(){
+            switch (strtoupper($this->mes)) {
+                case 'ENE':
+                    $vmes=1;
+                    break;
+                case 'FEB':
+                    $vmes= 2;
+                    break;
+                case 'MAR':
+                    $vmes= 3;
+                    break;
+                case 'ABR':
+                    $vmes= 4;
+                    break;
+                case 'MAY':
+                    $vmes= 5;
+                    break;
+                case 'JUN':
+                    $vmes= 6;
+                    break;
+                case'JUL':
+                    $vmes= 7;
+                    break;
+                case'AGO':
+                    $vmes= 8;
+                    break;
+                case'SEP':
+                    $vmes= 9;
+                    break;
+                case'OCT':
+                    $vmes= 10;
+                    break;
+                case'NOV':
+                    $vmes= 11;
+                    break;
+                case'DIC':
+                    $vmes= 12;
+                    break;
+            }
+        return $vmes;
     }
 
     public function semanasreportes()
@@ -124,6 +150,28 @@ public function mesventas(){
                 ->where('tienda100','=','1')
                 ->get();
     }    
+
+    public function actualizaObs()
+    {
+        // Validar el campo de observaciones (opcional, pero recomendado)
+        /* $this->validate([
+            'obs' => 'required|string|max:500', 
+        ]); */
+
+        // Usar la propiedad enlazada y el valor de la semana seleccionada
+        DB::table($this->tabla)
+            ->where('fecisem2', $this->semanasel)
+            ->update(['obs' => $this->obs]);
+            // Ocultar el modal
+            $this->showModal = false;
+
+            // Limpiar el campo del formulario (opcional)
+            $this->reset('obs');
+        
+        // Cerrar la modal y/o mostrar una notificación de éxito
+        //$this->dispatch('observacionGuardada');
+    }
+
     public function render()
     {
         $semanas=$this->semanasreportes();
@@ -138,7 +186,8 @@ public function mesventas(){
             $ventassembaja=$this->tablaventasbajo($this->semanasel);  
             $ventassemcien=$this->tablaventascien($this->semanasel);                          
         }
-
+        $usuario=Auth::user();
+        $vobs=$this->obtenerObs();
 
         return view('livewire.repo-ventassem', [
             'semanas' => $semanas,
@@ -148,6 +197,8 @@ public function mesventas(){
             'ventassemsube'=>$ventassemsube,
             'ventassembaja'=>$ventassembaja,
             'ventassemcien'=>$ventassemcien,
+            'usuario'=>$usuario,
+            'vobs'=>$vobs,
         ]);
     }
 }
