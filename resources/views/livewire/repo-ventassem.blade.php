@@ -196,13 +196,11 @@
 
             </div> 
             
-            @if ($usuario->username!='admin' && $ventassem->count()>0 && !empty($vobs))
+            @if ($usuario->username!='cpvictor' && $ventassem->count()>0 && !empty($vobs))
                 <br>
                 <div class="col-span-2">
                     <label for="obs" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Observaciones</label>
-                    <textarea rows="7" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" name="Observaciones" id="observaciones" disabled>
-                        {{ trim($vobs) }}
-                    </textarea> 
+                    <textarea rows="7" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" name="Observaciones" id="observaciones" disabled>{{ trim($vobs) }}</textarea>
                 </div>
             @endif
             
@@ -213,7 +211,7 @@
         </p>
     @endif
     <br>
-    <button wire:click="openModal" class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 @if(!($usuario->username=='admin') || $ventassem->count()==0) hidden @endif" type="button">
+    <button wire:click="openModal" class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 @if(!($usuario->username=='cpvictor') || $ventassem->count()==0) hidden @endif" type="button">
     Agregar/Modificar Observaciones
     </button>
 
