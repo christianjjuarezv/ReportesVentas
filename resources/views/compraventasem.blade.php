@@ -1,6 +1,6 @@
 <x-dashboard-layout>
     <div class="w-full px-4">
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Comparativo de Compra, Venta en pesos, Externos e Internos, Semanal</h1>
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Comparativo de Compra Venta en pesos, Externos e Internos, SEMANAL</h1>
 
         <div class="mb-6">
             <form method="GET" action="{{ route('compraventasem.index') }}" 
